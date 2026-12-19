@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f9fc">
+<title>TraceNote · AI Web Research Agent</title>
+<link rel="stylesheet" href="./assets/style.css">
+<script defer src="./assets/main.js"></script>
+</head>
+<body>
+<aside id="rail">
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>TraceNote</div>
+  <button class="new" id="new"><span aria-hidden="true">＋</span> New research</button>
+  <h2>Recent research</h2>
+  <nav id="history" aria-label="Recent research"></nav>
+  <div class="foot"><span id="dot"></span><span id="status" role="status">Connecting…</span><a href="./docs" target="_blank" rel="noopener noreferrer">API docs →</a></div>
+</aside>
+<main>
+<header><button id="menu" aria-label="Toggle recent research" aria-expanded="false">☰</button><span>Research workspace</span><div class="spacer"></div><button id="help">How it works</button></header>
+<div id="desk">
+<section id="start">
+  <div class="eyebrow"><span class="spark">✦</span> AI web research agent</div>
+  <h1>What would you like<br>to <em>research?</em></h1>
+  <form id="composer">
+    <label for="query" class="sr">Research question</label>
+    <textarea id="query" rows="3" minlength="3" maxlength="600" required placeholder="Ask a question about a topic or a public page…"></textarea>
+    <input id="url" type="url" aria-label="Public page URL" hidden placeholder="https://docs.python.org/3/library/sqlite3.html">
+    <div class="bar">
+      <label class="select"><span class="sr">Source type</span><select id="source"><option value="web">Search web</option><option value="url">Public URL</option><option value="sample">Sample notes</option></select></label>
+      <label class="select"><span class="sr">Answer mode</span><select id="mode"><option value="qwen">Qwen 2.5</option><option value="extractive">Excerpts</option></select></label>
+      <label class="select" id="limit"><span class="sr">Results to fetch</span><select id="count"><option value="3">3 results</option><option value="5" selected>5 results</option><option value="8">8 results</option></select></label>
+      <button type="submit" class="primary" id="submit">Research <span aria-hidden="true">→</span></button>
+    </div>
+  </form>
+  <p id="hint"></p>
+  <div class="samples">
+    <h2>Try the sample notes</h2>
+    <div id="examples">
+      <button data-q="How does RAG use citations?"><span class="tile blue">Aa</span><strong>How does RAG use citations?</strong><span>Retrieval &amp; AI</span></button>
+      <button data-q="How does a SQLite index speed up lookups?"><span class="tile green">≡</span><strong>How does a SQLite index speed up lookups?</strong><span>Databases</span></button>
+      <button data-q="What is the difference between precision and recall?"><span class="tile peach">%</span><strong>How do precision and recall differ?</strong><span>Evaluation</span></button>
+    </div>
+  </div>
+</section>
+<div id="error" role="alert" hidden></div>
+<section id="loading" hidden aria-live="polite"><div class="spinner"></div><h2>Preparing your research</h2><p id="progress"></p><button id="cancel">Stop waiting</button></section>
+<section id="result" hidden>
+  <div class="actions"><button id="back">← Edit question</button><div class="spacer"></div><button id="save">Download .md</button><button id="delete">Delete</button></div>
+  <h1 id="title"></h1>
+  <div class="metadata" id="summary"></div>
+  <div id="warning" role="status" hidden></div>
+  <article><h2 id="answer-label">Answer</h2><div id="answer"></div></article>
+  <div class="sources-title"><h2 id="evidence-title">Sources</h2><button id="expand">Expand all</button></div>
+  <div id="sources"></div>
+  <details id="trace"><summary>Research details</summary><p id="metrics"></p></details>
+</section>
+</div>
+</main>
+<dialog id="info">
+<form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h2>How TraceNote works</h2>
+<p><b>Choose your evidence.</b> Web search sends the query to search providers. A public URL fetches one page. Sample notes use built-in examples with links for further reading.</p>
+<p><b>Find passages.</b> TF-IDF and cosine similarity rank matching passages. TraceNote keeps up to five distinct sources and marks snippets separately.</p>
+<p><b>Check claims.</b> Qwen runs on this server. Click a citation to see the exact passage. Valid numbers alone cannot prove an answer is accurate. Excerpts mode skips the model.</p>
+<p>History is stored in the server’s SQLite database. Keep this single-user demo private.</p>
+</dialog>
+</body>
+</html>
